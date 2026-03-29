@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>مغامرة القط البرمجي 🐱</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0a0e1a;font-family:'Tajawal',sans-serif;overflow:hidden;height:100vh;width:100vw;touch-action:none}
+
+.screen{display:none;position:fixed;inset:0;z-index:10;align-items:center;justify-content:center;flex-direction:column}
+.screen.on{display:flex}
+
+/* ===== INTRO ===== */
+#intro{background:radial-gradient(ellipse at 50% 30%,#1a0533 0%,#0a0e1a 70%)}
+.istar{position:absolute;border-radius:50%;background:#fff;animation:tw var(--d,2s) infinite alternate}
+@keyframes tw{from{opacity:.1}to{opacity:.9}}
+.cat-hero{font-size:90px;animation:fl 2.5s ease-in-out infinite;filter:drop-shadow(0 0 30px rgba(255,200,0,.5));margin-bottom:8px}
+@keyframes fl{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-18px) rotate(3deg)}}
+.gtitle{font-size:48px;font-weight:900;line-height:1;margin-bottom:6px;
+  background:linear-gradient(135deg,#FFD700,#FF6B35,#FF2D9B,#00E5FF);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:shine 3s linear infinite;background-size:300%}
+@keyframes shine{0%{background-position:0%}100%{background-position:300%}}
+.gsub{color:rgba(255,255,255,.6);font-size:17px;margin-bottom:28px}
+.name-box{background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.15);border-radius:20px;padding:22px 30px;margin-bottom:26px;text-align:center;width:320px}
+.name-lbl{color:rgba(255,255,255,.7);font-size:15px;margin-bottom:10px;font-weight:700}
+.name-inp{width:100%;background:rgba(0,0,0,.3);border:2px solid rgba(255,255,255,.2);border-radius:14px;padding:11px 14px;font-size:20px;font-weight:700;color:#FFD700;font-family:'Tajawal',sans-serif;text-align:center;outline:none;direction:rtl;transition:.3s}
+.name-inp:focus{border-color:#FFD700;box-shadow:0 0 20px rgba(255,215,0,.3)}
+.name-inp::placeholder{color:rgba(255,255,255,.3)}
+.btn-play{background:linear-gradient(135deg,#FF6B35,#FF2D9B);color:#fff;border:none;border-radius:50px;padding:17px 52px;font-size:22px;font-weight:900;cursor:pointer;font-family:'Tajawal',sans-serif;transition:.3s;box-shadow:0 8px 32px rgba(255,107,53,.5);position:relative;overflow:hidden}
+.btn-play::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);transition:.5s}
+.btn-play:hover::before{left:100%}
+.btn-play:hover{transform:scale(1.07)}
+.snd-intro{margin-top:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:50px;padding:7px 18px;color:rgba(255,255,255,.7);cursor:pointer;font-family:'Tajawal',sans-serif;font-size:13px;font-weight:700}
+.school-tag{position:absolute;bottom:14px;font-size:12px;color:rgba(255,255,255,.22)}
+
+/* ===== WORLD SELECT ===== */
+#ws{background:#0a0e1a;padding:16px;overflow-y:auto}
+.ws-title{font-size:30px;font-weight:900;color:#FFD700;margin-bottom:4px;text-align:center}
+.ws-sub{font-size:14px;color:rgba(255,255,255,.5);margin-bottom:16px;text-align:center}
+.ws-greet{background:rgba(255,215,0,.1);border:1px solid rgba(255,215,0,.3);border-radius:50px;padding:7px 22px;color:#FFD700;font-size:15px;font-weight:700;margin-bottom:20px}
+.worlds-row{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-bottom:16px}
+.wcard{width:200px;border-radius:22px;padding:24px 16px;text-align:center;cursor:pointer;transition:.3s;position:relative;overflow:hidden;border:2px solid transparent}
+.wcard.unl:hover{transform:translateY(-8px) scale(1.03)}
+.wcard.lkd{opacity:.4;cursor:not-allowed}
+.wcard .wpl{font-size:58px;margin-bottom:10px;display:block;animation:fl 3s ease-in-out infinite}
+.wcard:nth-child(2) .wpl{animation-delay:.5s}
+.wcard:nth-child(3) .wpl{animation-delay:1s}
+.wcard .wnum{font-size:12px;font-weight:700;letter-spacing:2px;margin-bottom:5px}
+.wcard .wttl{font-size:18px;font-weight:900;margin-bottom:5px}
+.wcard .wdsc{font-size:12px;opacity:.65;margin-bottom:10px}
+.wcard .wsts{font-size:22px;letter-spacing:3px}
+.wcard .lkov{position:absolute;inset:0;background:rgba(10,14,26,.6);border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:44px}
+.wc1{background:linear-gradient(160deg,#0d2444,#0a3a6b);border-color:#118AB2}
+.wc2{background:linear-gradient(160deg,#2d0a0a,#6b1a1a);border-color:#EF233C}
+.wc3{background:linear-gradient(160deg,#1a0a3a,#3a1a6b);border-color:#7B2FBE}
+.totrow{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.tchip{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:50px;padding:7px 18px;font-size:13px;color:rgba(255,255,255,.65)}
+.tchip b{color:#FFD700}
+.snd-btn-ws{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:50px;padding:7px 18px;color:rgba(255,255,255,.65);cursor:pointer;font-family:'Tajawal',sans-serif;font-size:13px}
+
+/* ===== GAME ===== */
+#gw{position:fixed;inset:0;display:none}
+#gw.on{display:block}
+#gc{display:block;width:100%;height:100%}
+
+/* ===== HUD ===== */
+#hud{position:fixed;top:0;left:0;right:0;z-index:20;display:none;
+  background:linear-gradient(180deg,rgba(0,0,0,.88) 0%,transparent 100%);
+  padding:8px 14px;align-items:center;gap:10px;flex-wrap:nowrap}
+#hud.on{display:flex}
+.hbadge{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:50px;padding:5px 13px;font-size:14px;font-weight:700;color:#fff;white-space:nowrap}
+.hbadge.gld{color:#FFD700;border-color:rgba(255,215,0,.3)}
+.hbadge.red{color:#ff6b7a}
+.hbadge.grn{color:#06D6A0}
+.hsp{flex:1}
+.snd-hud{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:50px;padding:5px 12px;color:#fff;cursor:pointer;font-size:13px;font-family:'Tajawal',sans-serif}
+
+/* ===== MINIMAP ===== */
+#minimap{position:fixed;bottom:110px;right:12px;z-index:22;
+  background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.15);border-radius:10px;
+  display:none;padding:4px}
+#minimap.on{display:block}
+#mm-canvas{display:block;border-radius:6px}
+
+/* ===== D-PAD ===== */
+#dpad{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);
+  z-index:25;display:none;flex-direction:row;align-items:center;gap:12px}
+#dpad.on{display:flex}
+.cbtn{width:76px;height:76px;border-radius:50%;
+  background:rgba(255,255,255,.12);border:2.5px solid rgba(255,255,255,.28);
+  color:#fff;font-size:30px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;user-select:none;-webkit-user-select:none;
+  transition:background .1s,transform .1s,border-color .1s;
+  -webkit-tap-highlight-color:transparent;touch-action:none;
+  box-shadow:0 4px 18px rgba(0,0,0,.45)}
+.cbtn:active,.cbtn.pr{background:rgba(255,255,255,.3);border-color:rgba(255,255,255,.7);transform:scale(.9)}
+#cjump{width:84px;height:84px;background:rgba(255,200,0,.2);border-color:rgba(255,200,0,.5);font-size:34px;
+  box-shadow:0 0 22px rgba(255,200,0,.22),0 4px 18px rgba(0,0,0,.45)}
+#cjump:active,#cjump.pr{background:rgba(255,200,0,.4);border-color:#FFD700;box-shadow:0 0 32px rgba(255,200,0,.55)}
+#kb-hint{position:fixed;bottom:8px;left:0;right:0;text-align:center;font-size:12px;
+  color:rgba(255,255,255,.2);z-index:24;pointer-events:none;display:none;font-family:'Tajawal',sans-serif}
+#kb-hint.on{display:block}
+
+/* ===== QUESTION ===== */
+#qov{position:fixed;inset:0;z-index:30;background:rgba(5,8,20,.93);display:none;align-items:center;justify-content:center;padding:16px}
+#qov.on{display:flex}
+.qpanel{background:linear-gradient(160deg,#0d1b35,#1a0d35);border:2px solid;border-radius:26px;padding:24px;max-width:560px;width:100%;position:relative;animation:qin .35s ease}
+@keyframes qin{from{transform:scale(.85) translateY(24px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
+.qwbadge{position:absolute;top:-13px;right:22px;border-radius:50px;padding:5px 16px;font-size:12px;font-weight:900}
+.qchar{font-size:44px;text-align:center;display:block;margin-bottom:8px;animation:fl 2s ease-in-out infinite}
+.qblocks{display:flex;flex-direction:column;gap:5px;align-items:center;margin-bottom:14px;direction:ltr}
+.sqb{border-radius:9px;padding:7px 16px;font-family:monospace;font-size:14px;font-weight:700;display:inline-block}
+.sq-motion{background:#4C97FF;color:#fff}.sq-looks{background:#9966FF;color:#fff}
+.sq-control{background:#FFAB19;color:#000}.sq-events{background:#FFAB19;color:#000}
+.sq-sound{background:#CF63CF;color:#fff}.sq-sensing{background:#5CB1D6;color:#fff}
+.sq-variables{background:#FF8C1A;color:#fff}.sq-operators{background:#59C059;color:#000}
+.qnum{font-size:12px;color:rgba(255,255,255,.4);margin-bottom:7px;text-align:center}
+.qtxt{font-size:19px;font-weight:700;color:#fff;line-height:1.5;text-align:center;margin-bottom:16px}
+.qtbar{height:5px;background:rgba(255,255,255,.1);border-radius:5px;margin-bottom:16px;overflow:hidden}
+.qtfill{height:100%;border-radius:5px;transition:width 1s linear}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:10px}
+.qopt{background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.12);border-radius:13px;
+  padding:13px 11px;font-size:15px;font-weight:700;color:#fff;cursor:pointer;
+  font-family:'Tajawal',sans-serif;direction:rtl;text-align:right;transition:.17s;line-height:1.4}
+.qopt:hover:not(:disabled){background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.3);transform:scale(1.02)}
+.qopt.ok{background:rgba(6,214,160,.2)!important;border-color:#06D6A0!important;color:#06D6A0!important;animation:bop .35s ease}
+.qopt.no{background:rgba(239,35,60,.2)!important;border-color:#EF233C!important;color:#EF233C!important;animation:shq .3s ease}
+@keyframes bop{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+@keyframes shq{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.qhint{font-size:13px;color:rgba(255,255,255,.6);text-align:center;line-height:1.5;min-height:36px;padding:0 6px}
+
+/* ===== LEVEL END ===== */
+#lend{position:fixed;inset:0;z-index:40;background:rgba(5,8,20,.95);display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px}
+#lend.on{display:flex}
+.lepl{font-size:86px;animation:fl 2s ease-in-out infinite;margin-bottom:8px}
+.lettl{font-size:38px;font-weight:900;margin-bottom:5px}
+.lesub{font-size:15px;color:rgba(255,255,255,.6);margin-bottom:20px}
+.lests{font-size:48px;letter-spacing:7px;margin-bottom:20px;animation:sp .5s ease}
+@keyframes sp{0%{transform:scale(0)rotate(-20deg)}70%{transform:scale(1.3)rotate(4deg)}100%{transform:scale(1)}}
+.lestats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:24px}
+.lestat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:14px 22px;text-align:center}
+.lesn{font-size:30px;font-weight:900;color:#FFD700}
+.lesl{font-size:11px;color:rgba(255,255,255,.5);margin-top:3px}
+.lebtns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.lebtn{border:2px solid;border-radius:50px;padding:13px 26px;font-size:16px;font-weight:900;cursor:pointer;font-family:'Tajawal',sans-serif;transition:.3s;color:#fff}
+.lebtn:hover{transform:scale(1.05)}
+.lebtn.pri{background:linear-gradient(135deg,#06D6A0,#059669);border-color:#06D6A0}
+.lebtn.sec{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2)}
+
+/* ===== FINAL ===== */
+#fin{position:fixed;inset:0;z-index:50;background:radial-gradient(ellipse at 50% 40%,#1a0533 0%,#0a0e1a 70%);display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:22px;overflow-y:auto}
+#fin.on{display:flex}
+.ftrophy{font-size:96px;animation:tr 1s ease;margin-bottom:14px}
+@keyframes tr{0%{transform:scale(0)rotate(-30deg)}60%{transform:scale(1.3)rotate(5deg)}100%{transform:scale(1)}}
+.fttl{font-size:40px;font-weight:900;color:#FFD700;margin-bottom:7px}
+.fpname{font-size:20px;color:rgba(255,255,255,.8);margin-bottom:5px}
+.ftsub{font-size:15px;color:rgba(255,255,255,.5);margin-bottom:24px}
+.fcert{background:linear-gradient(135deg,rgba(255,215,0,.1),rgba(255,107,53,.1));border:2px solid rgba(255,215,0,.4);border-radius:22px;padding:22px 28px;margin-bottom:22px;max-width:440px;width:100%}
+.fctit{font-size:12px;color:#FFD700;font-weight:900;letter-spacing:2px;margin-bottom:7px;text-transform:uppercase}
+.fcname{font-size:26px;font-weight:900;color:#fff;margin-bottom:4px}
+.fcsub{font-size:13px;color:rgba(255,255,255,.5);margin-bottom:9px}
+.fcsts{font-size:30px;letter-spacing:4px}
+.fstats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+
+/* ===== POWER FLASH ===== */
+#pfl{position:fixed;inset:0;z-index:25;pointer-events:none;opacity:0;transition:opacity .25s}
+/* ===== STOMP MSG ===== */
+#stomp-msg{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);
+  z-index:35;font-size:52px;font-weight:900;pointer-events:none;
+  color:#FFD700;text-shadow:0 0 30px rgba(255,215,0,.8);
+  animation:none;white-space:nowrap}
+</style>
+</head>
+<body>
+
+<!-- ===== INTRO ===== -->
+<div id="intro" class="screen on">
+  <div id="istars"></div>
+  <div class="cat-hero">🐱</div>
+  <div class="gtitle">مغامرة القط البرمجي</div>
+  <div class="gsub">عالم Scratch — الصف الخامس</div>
+  <div class="name-box">
+    <div class="name-lbl">👋 ما اسمك يا بطل؟</div>
+    <input class="name-inp" id="pname" type="text" placeholder="اكتب اسمك هنا..." maxlength="18" dir="rtl">
+  </div>
+  <button class="btn-play" onclick="startGame()">🚀 العب الآن!</button>
+  <button class="snd-intro" onclick="toggleSound()" id="sbtn-i">🔊 الصوت: مفعّل</button>
+  <div class="school-tag">صلالة الشرقية للتعليم الأساسي</div>
+</div>
+
+<!-- ===== WORLD SELECT ===== -->
+<div id="ws" class="screen">
+  <div class="ws-title">🗺️ اختر عالمك</div>
+  <div class="ws-sub">اجمع كتل Scratch وتجنّب الأعداء!</div>
+  <div class="ws-greet" id="wsgreet">مرحبًا!</div>
+  <div class="worlds-row">
+    <div class="wcard wc1 unl" id="wc0" onclick="startWorld(0)">
+      <span class="wpl">🌊</span>
+      <div class="wnum" style="color:#00E5FF">المرحلة ١</div>
+      <div class="wttl">جزيرة البداية</div>
+      <div class="wdsc">أساسيات Scratch</div>
+      <div class="wsts" id="wst0">☆☆☆</div>
+    </div>
+    <div class="wcard wc2 lkd" id="wc1" onclick="tryWorld(1)">
+      <span class="wpl">🌋</span>
+      <div class="wnum" style="color:#FF6B7A">المرحلة ٢</div>
+      <div class="wttl">وادي التحدي</div>
+      <div class="wdsc">الحلقات والشروط</div>
+      <div class="wsts" id="wst1">☆☆☆</div>
+      <div class="lkov" id="lk1">🔒</div>
+    </div>
+    <div class="wcard wc3 lkd" id="wc2" onclick="tryWorld(2)">
+      <span class="wpl">⚡</span>
+      <div class="wnum" style="color:#C084FC">المرحلة ٣</div>
+      <div class="wttl">قلعة الخبراء</div>
+      <div class="wdsc">البرمجة المتقدمة</div>
+      <div class="wsts" id="wst2">☆☆☆</div>
+      <div class="lkov" id="lk2">🔒</div>
+    </div>
+  </div>
+  <div class="totrow">
+    <div class="tchip">⭐ <b id="tst">0</b>/9</div>
+    <div class="tchip">🏆 <b id="tsc">0</b> نقطة</div>
+    <button class="snd-btn-ws" onclick="toggleSound()" id="sbtn-w">🔊 صوت</button>
+  </div>
+  <div class="school-tag" style="position:relative;margin-top:14px">صلالة الشرقية للتعليم الأساسي</div>
+</div>
+
+<!-- ===== GAME ===== -->
+<div id="gw"><canvas id="gc"></canvas></div>
+
+<!-- HUD -->
+<div id="hud">
+  <div class="hbadge" id="hwld">🌊</div>
+  <div class="hbadge gld">⭐<span id="hsc">0</span></div>
+  <div class="hbadge red" id="hlv">❤️❤️❤️</div>
+  <div class="hbadge grn">📦<span id="hcol">0</span>/10</div>
+  <div class="hsp"></div>
+  <div class="hbadge" id="hpname">بطل</div>
+  <button class="snd-hud" onclick="toggleSound()" id="sbtn-h">🔊</button>
+</div>
+
+<!-- MINIMAP -->
+<div id="minimap"><canvas id="mm-canvas" width="140" height="22"></canvas></div>
+
+<!-- D-PAD -->
+<div id="dpad">
+  <button class="cbtn" id="cleft">◀</button>
+  <button class="cbtn" id="cjump">↑</button>
+  <button class="cbtn" id="cright">▶</button>
+</div>
+<div id="kb-hint">⬅ ➡ للحركة &nbsp;|&nbsp; مسافة / ⬆ للقفز</div>
+
+<!-- QUESTION -->
+<div id="qov">
+  <div class="qpanel" id="qpanel">
+    <div class="qwbadge" id="qwbadge"></div>
+    <span class="qchar" id="qchar">🐱</span>
+    <div class="qblocks" id="qblocks"></div>
+    <div class="qnum" id="qnum"></div>
+    <div class="qtxt" id="qtxt"></div>
+    <div class="qtbar"><div class="qtfill" id="qtfill" style="width:100%"></div></div>
+    <div class="qopts" id="qopts"></div>
+    <div class="qhint" id="qhint"></div>
+  </div>
+</div>
+
+<!-- POWER FLASH -->
+<div id="pfl"></div>
+<!-- STOMP MESSAGE -->
+<div id="stomp-msg"></div>
+
+<!-- LEVEL END -->
+<div id="lend">
+  <div class="lepl" id="lepl">🏆</div>
+  <div class="lettl" id="lettl">أحسنت!</div>
+  <div class="lesub" id="lesub"></div>
+  <div class="lests" id="lests">⭐⭐⭐</div>
+  <div class="lestats">
+    <div class="lestat"><div class="lesn" id="lesc">0</div><div class="lesl">نقطة</div></div>
+    <div class="lestat"><div class="lesn" id="lecc">0</div><div class="lesl">إجابة صحيحة</div></div>
+    <div class="lestat"><div class="lesn" id="letm">0</div><div class="lesl">ثانية</div></div>
+  </div>
+  <div class="lebtns">
+    <button class="lebtn sec" onclick="goWS()">🗺️ الخريطة</button>
+    <button class="lebtn pri" id="lenxt" onclick="nextWorld()">التالي 🚀</button>
+  </div>
+  <div class="school-tag" style="position:relative;margin-top:16px">صلالة الشرقية للتعليم الأساسي</div>
+</div>
+
+<!-- FINAL -->
+<div id="fin">
+  <div class="ftrophy">🏆</div>
+  <div class="fttl">بطل البرمجة!</div>
+  <div class="fpname" id="fpname"></div>
+  <div class="ftsub">أكملت جميع مراحل مغامرة القط البرمجي</div>
+  <div class="fcert">
+    <div class="fctit">🎓 شهادة إتمام</div>
+    <div class="fcname" id="fcname">البطل</div>
+    <div class="fcsub">مغامرة Scratch — الصف الخامس<br>صلالة الشرقية للتعليم الأساسي</div>
+    <div class="fcsts" id="fcsts">⭐⭐⭐⭐⭐⭐⭐⭐⭐</div>
+  </div>
+  <div class="fstats">
+    <div class="lestat"><div class="lesn" id="fttl2">0</div><div class="lesl">نقطة</div></div>
+    <div class="lestat"><div class="lesn" id="fsts">0</div><div class="lesl">نجمة/9</div></div>
+  </div>
+  <button class="lebtn pri" onclick="resetAll()" style="margin-top:4px">🎮 العب مجددًا</button>
+</div>
+
+<script>
+// ======================== AUDIO ========================
+const AC = window.AudioContext || window.webkitAudioContext;
+let actx=null, soundOn=true;
+function getAC(){if(!actx)actx=new AC();if(actx.state==='suspended')actx.resume();return actx;}
+function tone(f,t,d,v=.28,dl=0){if(!soundOn)return;try{const a=getAC(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.type=t;o.frequency.setValueAtTime(f,a.currentTime+dl);g.gain.setValueAtTime(v,a.currentTime+dl);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+dl+d);o.start(a.currentTime+dl);o.stop(a.currentTime+dl+d);}catch(e){}}
+function noise(d,v=.18){if(!soundOn)return;try{const a=getAC(),b=a.createBuffer(1,a.sampleRate*d,a.sampleRate),dt=b.getChannelData(0);for(let i=0;i<dt.length;i++)dt[i]=(Math.random()*2-1);const s=a.createBufferSource(),g=a.createGain();s.buffer=b;s.connect(g);g.connect(a.destination);g.gain.setValueAtTime(v,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d);s.start();s.stop(a.currentTime+d);}catch(e){}}
+const SFX={
+  collect(){tone(523,'sine',.07,.22);tone(784,'sine',.09,.22,.07);tone(1047,'sine',.13,.18,.14);},
+  correct(){tone(523,'sine',.09,.28);tone(659,'sine',.09,.28,.09);tone(784,'sine',.09,.28,.18);tone(1047,'sine',.18,.22,.27);},
+  wrong(){tone(200,'sawtooth',.07,.28);tone(150,'sawtooth',.13,.28,.07);noise(.1,.12);},
+  jump(){tone(280,'sine',.04,.18);tone(460,'sine',.09,.18,.04);},
+  stomp(){tone(150,'square',.05,.35);tone(80,'square',.12,.35,.05);noise(.08,.2);},
+  hit(){noise(.09,.28);tone(100,'sawtooth',.13,.28);},
+  lvlup(){[523,587,659,698,784,880,988,1047].forEach((f,i)=>tone(f,'sine',.11,.18,i*.07));},
+  start(){tone(440,'sine',.09,.28);tone(550,'sine',.09,.28,.09);tone(660,'sine',.18,.28,.18);},
+  question(){tone(660,'sine',.05,.18);tone(880,'sine',.09,.18,.05);},
+  timeout(){tone(300,'sawtooth',.04,.28);tone(200,'sawtooth',.13,.28,.05);}
+};
+function toggleSound(){
+  soundOn=!soundOn;
+  const l=soundOn?'🔊 الصوت: مفعّل':'🔇 الصوت: مُوقف';
+  document.getElementById('sbtn-i').textContent=l;
+  document.getElementById('sbtn-w').textContent=soundOn?'🔊 صوت':'🔇 صوت';
+  document.getElementById('sbtn-h').textContent=soundOn?'🔊':'🔇';
+}
+
+// ======================== QUESTIONS ========================
+const WORLDS = [
+  {
+    id:0, name:'جزيرة البداية', planet:'🌊', color:'#00E5FF', bg:['#0a1628','#0d2444','#0a3a6b'],
+    badge:'🌊 المرحلة ١', panelBorder:'#118AB2', timerColor:'#00E5FF',
+    char:'🐱', enemy:'🐛',
+    questions:[
+      {text:'ما هو Scratch؟',vis:[{t:'مرحبًا بك!',c:'sq-looks'}],opts:['لعبة فيديو','برنامج برمجة بصري للأطفال','متصفح إنترنت','برنامج رسم'],a:1,hint:'✅ Scratch بيئة برمجة بصرية من MIT — تسحب الكتل وتُركّبها!'},
+      {text:'ما اسم الشخصية الافتراضية في Scratch؟',vis:[{t:'🐱',c:'sq-looks'}],opts:['ميكي','روبوت','القطة (Cat Sprite)','بتي'],a:2,hint:'✅ القطة هي الشخصية الافتراضية ويمكنك تغييرها!'},
+      {text:'ما المنصة (Stage) في Scratch؟',vis:[{t:'Stage — المنصة',c:'sq-motion'}],opts:['قائمة الكتل','الشاشة التي تتحرك عليها الشخصيات','أداة الرسم','زر الحفظ'],a:1,hint:'✅ Stage هي الشاشة البيضاء حيث تتحرك الشخصيات وتُشغّل البرامج.'},
+      {text:'ما وظيفة كتلة «تحرك 10 خطوات»؟',vis:[{t:'تحرك 10 خطوات',c:'sq-motion'}],opts:['تُوقف الشخصية','تُحرّك الشخصية للأمام','تُغيّر اللون','تُشغّل صوتًا'],a:1,hint:'✅ كتلة الحركة الزرقاء تُحرّك الشخصية في الاتجاه الذي تواجهه.'},
+      {text:'ما الفئة التي تنتمي إليها كتلة «قل مرحبا»؟',vis:[{t:'قل مرحبا! لمدة 2 ثانية',c:'sq-looks'}],opts:['الأصوات','الحركة','المظهر (Looks)','التحكم'],a:2,hint:'✅ كتل المظهر (بنفسجي) تُظهر فقاعات الكلام وتغيّر شكل الشخصية.'},
+      {text:'ماذا يفعل زر العلم الأخضر ▶؟',vis:[{t:'▶ العلم الأخضر',c:'sq-events'}],opts:['يوقف البرنامج','يحذف الكتل','يُشغّل البرنامج','يحفظ المشروع'],a:2,hint:'✅ العلم الأخضر = زر التشغيل الذي يبدأ تنفيذ كل الكتل المتصلة به.'},
+      {text:'ما وظيفة كتلة «انتظر 1 ثانية»؟',vis:[{t:'انتظر 1 ثانية',c:'sq-control'}],opts:['تحذف الشخصية','توقف البرنامج نهائيًا','تُوقف مؤقتًا ثم تكمل','تُشغّل صوتًا'],a:2,hint:'✅ كتلة الانتظار تُوقف التنفيذ مؤقتًا — مفيدة لإضافة توقيت بين الأوامر!'},
+      {text:'كيف تُضيف شخصية (Sprite) جديدة؟',vis:[{t:'+ إضافة Sprite',c:'sq-looks'}],opts:['من قائمة ملف','من أيقونة ➕ أسفل الشخصيات','من لوحة الكتل','من زر التشغيل'],a:1,hint:'✅ أيقونة ➕ في أسفل منطقة Sprites تفتح مكتبة الشخصيات الجاهزة.'},
+      {text:'ما الذي يفعله زر الإيقاف الأحمر ⬛؟',vis:[{t:'⬛ إيقاف',c:'sq-control'}],opts:['يُشغّل البرنامج','يوقف تشغيل البرنامج فورًا','يحذف الكتل','يحفظ المشروع'],a:1,hint:'✅ ⬛ يوقف جميع الكتل الجارية فورًا — مثل زر الطوارئ!'},
+      {text:'ما الكتلة التي تُعيد الشخصية لمركز المنصة؟',vis:[{t:'اذهب إلى x: 0 y: 0',c:'sq-motion'}],opts:['تحرك ١٠ خطوات','اذهب إلى x:0 y:0','قل مرحبا','انتظر ثانية'],a:1,hint:'✅ الموضع (0,0) هو مركز المنصة — وهي نقطة البداية الافتراضية للشخصية.'}
+    ]
+  },
+  {
+    id:1, name:'وادي التحدي', planet:'🌋', color:'#FF6B7A', bg:['#1a0505','#2d0a0a','#6b1a1a'],
+    badge:'🌋 المرحلة ٢', panelBorder:'#EF233C', timerColor:'#FF6B7A',
+    char:'🦸', enemy:'🕷️',
+    questions:[
+      {text:'ما وظيفة كتلة «كرر للأبد»؟',vis:[{t:'كرر للأبد',c:'sq-control'}],opts:['تُكرر مرة واحدة','تُكرر الأوامر بلا توقف','تُوقف البرنامج','تُحرّك الشخصية'],a:1,hint:'✅ «كرر للأبد» (Forever) تُنفّذ الأوامر بداخلها مراراً حتى توقف البرنامج.'},
+      {text:'ما لون فئة كتل التحكم (Control)؟',vis:[{t:'إذا <شرط> فافعل',c:'sq-control'}],opts:['الأزرق','البنفسجي','البرتقالي / الأصفر','الأخضر'],a:2,hint:'✅ كتل التحكم لونها برتقالي/أصفر — وتشمل الحلقات والشروط.'},
+      {text:'ما وظيفة «إذا... فافعل» (If-Then)؟',vis:[{t:'إذا <شرط> فافعل ...',c:'sq-control'}],opts:['تُكرر الأوامر','تتحقق من شرط وتُنفّذ عند تحققه','تُشغّل صوتًا','تُحرّك الشخصية'],a:1,hint:'✅ «إذا-فافعل» تجعل البرنامج يتخذ قرارًا — ينفّذ الأوامر فقط إذا تحقق الشرط!'},
+      {text:'ما الفرق بين «كرر 10 مرات» و«كرر للأبد»؟',vis:[{t:'كرر 10 مرات',c:'sq-control'},{t:'كرر للأبد',c:'sq-control'}],opts:['لا فرق','الأولى تتوقف بعد 10، الثانية لا تتوقف','الأولى أسرع','الأولى للأصوات'],a:1,hint:'✅ «كرر 10 مرات» لها نهاية، «كرر للأبد» تستمر حتى توقف البرنامج.'},
+      {text:'أي كتلة تُغيّر حجم الشخصية؟',vis:[{t:'اضبط الحجم على 100%',c:'sq-looks'}],opts:['تحرك 10 خطوات','اضبط الحجم على 100٪','قل مرحبا','كرر للأبد'],a:1,hint:'✅ «اضبط الحجم» من المظهر تكبّر أو تصغّر الشخصية بالنسبة المئوية.'},
+      {text:'كيف تجعل الشخصية تستجيب لضغطة مفتاح؟',vis:[{t:'عند الضغط على مفتاح المسافة',c:'sq-events'},{t:'تحرك 10 خطوات',c:'sq-motion'}],opts:['استخدام «انتظر»','كتلة حدث «عند الضغط على مفتاح»','استخدام «قل»','استخدام «كرر»'],a:1,hint:'✅ كتل الأحداث (Events) البرتقالية تُراقب تصرفات المستخدم وتُشغّل الأوامر.'},
+      {text:'ما كتلة كشف التلامس بين شخصيتين؟',vis:[{t:'هل تلمس [Sprite2]؟',c:'sq-sensing'}],opts:['تحرك نحو الشخصية','هل تلمس [Sprite2]؟','اذهب إلى Sprite2','قل أهلًا'],a:1,hint:'✅ «هل تلمس؟» من الاستشعار أساسية لبناء ألعاب تجنّب الأعداء!'},
+      {text:'ما الكتلة التي تُغيّر خلفية المنصة؟',vis:[{t:'التبديل إلى الخلفية [backdrop1]',c:'sq-looks'}],opts:['تحرك 10 خطوات','التبديل إلى الخلفية','قل مرحبا','كرر للأبد'],a:1,hint:'✅ «التبديل إلى الخلفية» مفيدة لتغيير المشاهد في القصص التفاعلية!'},
+      {text:'أي كتلة تُشغّل صوتًا حتى نهايته؟',vis:[{t:'شغّل صوت [Meow] حتى النهاية',c:'sq-sound'}],opts:['تحرك 10 خطوات','قل مرحبا','شغّل صوت حتى النهاية','كرر للأبد'],a:2,hint:'✅ كتل الأصوات بنفسجية/وردية — «حتى النهاية» تنتظر انتهاء الصوت.'},
+      {text:'كيف تُرسل رسالة من شخصية لأخرى؟',vis:[{t:'أرسل رسالة [message1]',c:'sq-events'},{t:'عند استقبال [message1]',c:'sq-events'}],opts:['«قل» للشخصية','«أرسل رسالة» + «عند استقبال»','«انتظر» ثم تتكلم','لا يمكن التواصل'],a:1,hint:'✅ نظام البث (Broadcast) يُتيح التنسيق بين الشخصيات!'}
+    ]
+  },
+  {
+    id:2, name:'قلعة الخبراء', planet:'⚡', color:'#C084FC', bg:['#10051a','#1a0a3a','#3a1a6b'],
+    badge:'⚡ المرحلة ٣', panelBorder:'#7B2FBE', timerColor:'#C084FC',
+    char:'🧙', enemy:'👾',
+    questions:[
+      {text:'ما المتغير (Variable) في Scratch؟',vis:[{t:'اضبط [النقاط] على 0',c:'sq-variables'},{t:'زِد [النقاط] بمقدار 1',c:'sq-variables'}],opts:['نوع من الشخصيات','صندوق لتخزين قيمة قابلة للتغيير','نوع من الكتل','اسم الخلفية'],a:1,hint:'✅ المتغير «صندوق» يحفظ قيمة وتتغير أثناء تشغيل البرنامج!'},
+      {text:'ما الكتلة التي تُضيف نقطة لعدّاد النقاط؟',vis:[{t:'زِد [النقاط] بمقدار 1',c:'sq-variables'}],opts:['اضبط النقاط على 1','زِد النقاط بمقدار 1','قل النقاط','احذف النقاط'],a:1,hint:'✅ «زِد بمقدار 1» أساسية لكل لعبة تجميع نقاط في Scratch!'},
+      {text:'كيف تجعل الشخصية تتبع مؤشر الفأرة؟',vis:[{t:'توجّه نحو [مؤشر الفأرة]',c:'sq-motion'},{t:'تحرك 5 خطوات',c:'sq-motion'}],opts:['اذهب إلى x:0 y:0','توجّه نحو مؤشر الفأرة + تحرك','تحرك 10 خطوات فقط','انتظر ثانية'],a:1,hint:'✅ الجمع بين «توجّه نحو» و«تحرك» يجعل الشخصية تلاحق الفأرة!'},
+      {text:'ما كتلة قراءة إدخال المستخدم؟',vis:[{t:'اسأل [ما اسمك؟] وانتظر',c:'sq-sensing'},{t:'الإجابة',c:'sq-sensing'}],opts:['الحركة','المظهر','اسأل وانتظر (Sensing)','التحكم'],a:2,hint:'✅ «اسأل وانتظر» تُوقف البرنامج لقراءة إدخال المستخدم وتحفظه في «الإجابة».'},
+      {text:'ما الكتلة التي تُخفي الشخصية؟',vis:[{t:'اختبئ',c:'sq-looks'},{t:'أظهر',c:'sq-looks'}],opts:['اذهب إلى x:0','توقف الكل','اختبئ','تحرك صفر خطوات'],a:2,hint:'✅ «اختبئ» و«أظهر» مفيدتان لتأثيرات الاختفاء والظهور في الألعاب!'},
+      {text:'ما الكتلة التي تُنهي جميع البرامج فورًا؟',vis:[{t:'توقف [الكل]',c:'sq-control'}],opts:['انتظر ثانية','كرر للأبد','توقف الكل','تحرك 0 خطوات'],a:2,hint:'✅ «توقف الكل» تُنهي البرنامج — تُستخدم عند خسارة اللعبة أو إتمامها.'},
+      {text:'ما وظيفة «إذا... وإلا...» (If-Else)؟',vis:[{t:'إذا <شرط> فافعل ... وإلا ...',c:'sq-control'}],opts:['تُكرر فقط','شرط بمسارين: A إذا تحقق، B إذا لم يتحقق','تُوقف البرنامج','تُشغّل أصواتًا'],a:1,hint:'✅ «إذا-وإلا» مسار مزدوج — مثالية لمنطق الألعاب!'},
+      {text:'ما مجموعة الكتل لبناء نظام نقاط؟',vis:[{t:'كرر للأبد',c:'sq-control'},{t:'  إذا <تلمس [نجمة]?> فافعل',c:'sq-control'},{t:'    زِد [النقاط] بمقدار 1',c:'sq-variables'}],opts:['«قل النقاط» فقط','«كرر للأبد»+«إذا تلمس»+«زِد النقاط»','«انتظر» فقط','«تحرك» فقط'],a:1,hint:'✅ هذا المزيج أساس معظم ألعاب Scratch!'},
+      {text:'ما كتلة الارتداد عن حافة الشاشة؟',vis:[{t:'ارتد إذا وصلت للحافة',c:'sq-motion'}],opts:['اذهب إلى x:0 y:0','ارتد إذا وصلت للحافة','توجّه نحو الفأرة','تحرك -10 خطوات'],a:1,hint:'✅ «ارتد عند الحافة» تعكس اتجاه الشخصية تلقائيًا!'},
+      {text:'ما الخطوات الصحيحة لبناء مشروع Scratch؟',vis:[{t:'التخطيط ← التصميم ← البرمجة ← الاختبار',c:'sq-operators'}],opts:['افتح وابدأ مباشرة','خطط ← صمّم ← اكتب الكتل ← اختبر وصحّح','انسخ مشروعًا آخر','افتح Word واكتب الكود'],a:1,hint:'✅ منهجية البرمجة: التخطيط → التصميم → البرمجة → الاختبار!'}
+    ]
+  }
+];
+
+// ======================== STATE ========================
+let G={
+  pname:'البطل', worldIdx:0, unlocked:1,
+  wStars:[0,0,0], wScores:[0,0,0],
+  score:0, lives:3, correct:0,
+  elapsed:0, running:false,
+  qShown:false, waiting:false,
+  animId:null, elInt:null, qInt:null, qTime:20
+};
+
+// ======================== CANVAS ========================
+let cv, ctx;
+let CAT, items=[], enemies=[], parts=[], floats=[];
+let bstars=[], platforms=[];
+let gY, camX=0, colCount=0, gTick=0;
+const CW=52,CH=52,EW=44,EH=44,IW=46,IH=46;
+const WLEN=2600; // world scroll length
+
+function initCanvas(){
+  cv=document.getElementById('gc');
+  ctx=cv.getContext('2d');
+  doResize();
+  window.addEventListener('resize',doResize);
+  window.addEventListener('keydown',onKD);
+  window.addEventListener('keyup',onKU);
+  cv.addEventListener('touchstart',onTch,{passive:false});
+  initDpad();
+}
+function doResize(){
+  cv.width=window.innerWidth;
+  cv.height=window.innerHeight;
+  gY=cv.height-72;
+}
+
+// ---- INPUT ----
+const K={l:false,r:false,u:false};
+function onKD(e){
+  if(e.code==='ArrowLeft'||e.key==='ArrowLeft'){K.l=true;e.preventDefault();}
+  if(e.code==='ArrowRight'||e.key==='ArrowRight'){K.r=true;e.preventDefault();}
+  if((e.code==='Space'||e.code==='ArrowUp'||e.key===' '||e.key==='ArrowUp')&&!K.u){K.u=true;doJump();e.preventDefault();}
+}
+function onKU(e){
+  if(e.code==='ArrowLeft'||e.key==='ArrowLeft')K.l=false;
+  if(e.code==='ArrowRight'||e.key==='ArrowRight')K.r=false;
+  if(e.code==='Space'||e.code==='ArrowUp'||e.key===' '||e.key==='ArrowUp')K.u=false;
+}
+function doJump(){if(!G.running||G.qShown||!CAT)return;if(CAT.onGnd){CAT.vy=-16;CAT.onGnd=false;SFX.jump();}}
+function applyK(){
+  if(!G.running||G.qShown||!CAT)return;
+  if(K.l){CAT.vx=Math.max(CAT.vx-1.4,-6);CAT.dir=-1;}
+  if(K.r){CAT.vx=Math.min(CAT.vx+1.4, 6);CAT.dir= 1;}
+}
+function onTch(e){e.preventDefault();if(!G.running||G.qShown)return;doJump();}
+
+function initDpad(){
+  function wire(id,k){
+    const b=document.getElementById(id);
+    const press=()=>{K[k]=true;b.classList.add('pr');if(k==='u')doJump();};
+    const rel=()=>{K[k]=false;b.classList.remove('pr');};
+    b.addEventListener('touchstart',e=>{e.preventDefault();press();},{passive:false});
+    b.addEventListener('touchend',  e=>{e.preventDefault();rel();},{passive:false});
+    b.addEventListener('touchcancel',rel);
+    b.addEventListener('mousedown',press);
+    b.addEventListener('mouseup',rel);
+    b.addEventListener('mouseleave',rel);
+  }
+  wire('cleft','l');wire('cright','r');wire('cjump','u');
+}
+
+// ---- WORLD INIT ----
+function initWorld(){
+  gY=cv.height-72;
+  colCount=0;gTick=0;camX=0;
+  G.score=0;G.lives=3;G.correct=0;G.elapsed=0;
+  G.qShown=false;G.waiting=false;
+  K.l=false;K.r=false;K.u=false;
+
+  CAT={x:90,y:gY-CH,vx:0,vy:0,onGnd:true,dir:1,inv:0,frame:0,ft:0};
+  items=[];enemies=[];parts=[];floats=[];bstars=[];platforms=[];
+
+  // stars
+  for(let i=0;i<90;i++)
+    bstars.push({x:Math.random()*WLEN*1.1,y:Math.random()*(gY-50),r:Math.random()*1.8+.4,a:Math.random()*.7+.2});
+
+  // platforms — only under elevated items
+  const plat_xs=[480,820,1200,1580,1960,2340];
+  plat_xs.forEach(x=>platforms.push({x,y:gY-82,w:110,h:14}));
+
+  // items — evenly spaced, alternating ground/elevated, ALWAYS reachable
+  const colors=['#4C97FF','#9966FF','#FFAB19','#CF63CF','#59C059','#5CB1D6','#FF8C1A','#FF6B35','#06D6A0','#FFD166'];
+  const labels=['تحرك','كرر','إذا','قل','صوت','استشعار','متغير','أحداث','مشغّل','مظهر'];
+  const gap=Math.floor((WLEN-240)/10);
+  for(let i=0;i<10;i++){
+    const elevated=(i%3===1); // every 3rd item is elevated
+    items.push({
+      x:200+i*gap, y: elevated ? gY-IH-82 : gY-IH-6,
+      color:colors[i], label:labels[i],
+      collected:false, bob:i*0.55, qi:i, elevated
+    });
+  }
+
+  // enemies — fewer, slow patrol in GAPS between items, NEVER blocking directly
+  // Base speed: lvl1=0.55, lvl2=0.75, lvl3=0.95 — all beatable
+  const spd=0.55+G.worldIdx*0.2;
+  // Place 5 enemies in gaps (slot = midpoint between items)
+  [1,3,5,7,9].forEach((slot,i)=>{
+    const cx=200+slot*gap-gap*0.5;
+    const half=Math.min(gap*0.38,110);
+    enemies.push({
+      x:cx, y:gY-EH,
+      x0:cx-half, x1:cx+half,
+      vx:(i%2?1:-1)*spd,
+      alive:true, frame:0, ft:0, warn:0
+    });
+  });
+
+  updateHUD();
+  drawMinimap();
+}
+
+// ---- UPDATE ----
+function updateGame(){
+  if(!G.running||G.qShown||!CAT)return;
+  gTick++;
+  applyK();
+
+  // gravity
+  CAT.vy+=0.52;
+  CAT.x+=CAT.vx;
+  CAT.y+=CAT.vy;
+  if(!K.l&&!K.r) CAT.vx*=0.76;
+
+  // ground
+  if(CAT.y>=gY-CH){CAT.y=gY-CH;CAT.vy=0;CAT.onGnd=true;}
+  else CAT.onGnd=false;
+
+  // platforms collision
+  platforms.forEach(p=>{
+    const sx=p.x-camX;
+    if(CAT.x+CW>p.x&&CAT.x<p.x+p.w&&
+       CAT.y+CH>=p.y&&CAT.y+CH<=p.y+p.h+8&&CAT.vy>=0){
+      CAT.y=p.y-CH;CAT.vy=0;CAT.onGnd=true;
+    }
+  });
+
+  // bounds
+  if(CAT.x<30){CAT.x=30;CAT.vx=0;}
+  if(CAT.x>WLEN-CW){CAT.x=WLEN-CW;CAT.vx=0;}
+
+  // camera: keep cat at ~35% from right edge on mobile, 40% desktop
+  const camTarget=CAT.x-cv.width*0.38;
+  camX+=(camTarget-camX)*0.12;
+  if(camX<0)camX=0;
+
+  CAT.ft++;if(CAT.ft>7){CAT.frame=(CAT.frame+1)%4;CAT.ft=0;}
+  if(CAT.inv>0)CAT.inv--;
+
+  // item collection
+  items.forEach(it=>{
+    if(it.collected)return;
+    it.bob+=0.055;
+    const iy=it.y+Math.sin(it.bob)*5;
+    if(Math.abs(CAT.x+CW/2-(it.x+IW/2))<CW*0.72&&
+       Math.abs(CAT.y+CH/2-(iy+IH/2))<CH*0.82){
+      it.collected=true;colCount++;
+      SFX.collect();
+      spawnParts(it.x+IW/2,iy+IH/2,it.color,14);
+      addFloat('+10★',it.x+IW/2,iy,'#FFD700');
+      G.score+=10;updateHUD();drawMinimap();
+      showQ(it.qi);
+    }
+  });
+
+  // enemies
+  enemies.forEach(e=>{
+    if(!e.alive)return;
+    e.x+=e.vx;
+    e.ft++;if(e.ft>12){e.frame=(e.frame+1)%2;e.ft=0;}
+    // patrol bounce
+    if(e.x<=e.x0||e.x>=e.x1)e.vx*=-1;
+
+    // warning: flash red if within 120px
+    const dx=Math.abs(CAT.x+CW/2-(e.x+EW/2));
+    e.warn=dx<140?1:0;
+
+    if(CAT.inv>0)return;
+
+    const cx=Math.abs(CAT.x+CW/2-(e.x+EW/2));
+    const cy=Math.abs(CAT.y+CH/2-(e.y+EH/2));
+    if(cx<(CW+EW)*0.32&&cy<(CH+EH)*0.32){
+      // STOMP from above? Cat must be falling and its feet above enemy center
+      const catBottom=CAT.y+CH;
+      const enemyTop=e.y+4;
+      if(CAT.vy>0&&catBottom<=e.y+EH*0.45){
+        // stomp!
+        e.alive=false;
+        CAT.vy=-10;
+        G.score+=20;
+        SFX.stomp();
+        spawnParts(e.x+EW/2,e.y+EH/2,'#FFD700',20);
+        addFloat('💥 +20!',e.x+EW/2,e.y,'#FFD700');
+        showStompMsg();
+        updateHUD();
+      } else {
+        // hit!
+        CAT.inv=150; // 2.5 seconds @ 60fps — generous!
+        G.lives--;
+        SFX.hit();
+        // bounce back
+        CAT.vx=(CAT.x<e.x?-5:5);
+        CAT.vy=-8;
+        spawnParts(CAT.x+CW/2,CAT.y+CH/2,'#FF4444',16);
+        addFloat('💔 -حياة!',CAT.x,CAT.y-20,'#FF6B7A');
+        updateHUD();
+        if(G.lives<=0){setTimeout(gameOver,600);}
+      }
+    }
+  });
+
+  updateParts();
+}
+
+function showStompMsg(){
+  const el=document.getElementById('stomp-msg');
+  el.textContent='💥 رائع!';
+  el.style.animation='none';
+  void el.offsetWidth;
+  el.style.animation='stompPop .9s ease forwards';
+}
+
+function spawnParts(x,y,color,n){
+  for(let i=0;i<n;i++){
+    const a=Math.random()*Math.PI*2,s=2+Math.random()*5;
+    parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-2,color,r:4+Math.random()*4,life:1,decay:.032+Math.random()*.03});
+  }
+}
+function addFloat(txt,x,y,col){
+  floats.push({txt,x,y:y-28,col,life:1,decay:.022,vy:-1.4});
+}
+function updateParts(){
+  for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.14;p.life-=p.decay;if(p.life<=0)parts.splice(i,1);}
+  for(let i=floats.length-1;i>=0;i--){const t=floats[i];t.y+=t.vy;t.life-=t.decay;if(t.life<=0)floats.splice(i,1);}
+}
+
+// ---- DRAW ----
+function drawFrame(){
+  if(!ctx)return;
+  const W=cv.width,H=cv.height,wd=WORLDS[G.worldIdx];
+
+  // sky
+  const sk=ctx.createLinearGradient(0,0,0,H);
+  sk.addColorStop(0,wd.bg[0]);sk.addColorStop(.5,wd.bg[1]);sk.addColorStop(1,wd.bg[2]);
+  ctx.fillStyle=sk;ctx.fillRect(0,0,W,H);
+
+  // parallax stars
+  bstars.forEach(s=>{
+    const sx=s.x-camX*.28;if(sx<-4||sx>W+4)return;
+    ctx.save();ctx.globalAlpha=s.a;ctx.fillStyle='#fff';
+    ctx.beginPath();ctx.arc(sx,s.y,s.r,0,Math.PI*2);ctx.fill();ctx.restore();
+  });
+
+  // ground
+  const gg=ctx.createLinearGradient(0,gY,0,H);
+  gg.addColorStop(0,wd.color+'55');gg.addColorStop(1,'#000');
+  ctx.fillStyle=gg;ctx.fillRect(0,gY,W,H-gY);
+  ctx.save();ctx.strokeStyle=wd.color;ctx.lineWidth=2;
+  ctx.shadowColor=wd.color;ctx.shadowBlur=10;
+  ctx.beginPath();ctx.moveTo(0,gY);ctx.lineTo(W,gY);ctx.stroke();ctx.restore();
+
+  // platforms
+  platforms.forEach(p=>{
+    const sx=p.x-camX;if(sx<-160||sx>W+160)return;
+    ctx.save();ctx.fillStyle=wd.color+'66';ctx.shadowColor=wd.color;ctx.shadowBlur=7;
+    rr(ctx,sx,p.y,p.w,p.h,7);ctx.fill();ctx.restore();
+  });
+
+  // items
+  items.forEach(it=>{
+    if(it.collected)return;
+    const sx=it.x-camX;if(sx<-80||sx>W+80)return;
+    const iy=it.y+Math.sin(it.bob)*5;
+    ctx.save();ctx.shadowColor=it.color;ctx.shadowBlur=20;
+    ctx.fillStyle=it.color;rr(ctx,sx,iy,IW,IH,9);ctx.fill();ctx.restore();
+    ctx.fillStyle='#fff';ctx.font='bold 10px Tajawal,sans-serif';ctx.textAlign='center';
+    ctx.fillText(it.label,sx+IW/2,iy+IH/2+4);
+    // arrow hint pointing down at item from above
+    if(Math.sin(it.bob*2)>0.5){
+      ctx.fillStyle='rgba(255,255,255,0.7)';ctx.font='14px serif';
+      ctx.fillText('⬇',sx+IW/2,iy-8);
+    }
+  });
+
+  // enemies
+  enemies.forEach(e=>{
+    if(!e.alive)return;
+    const sx=e.x-camX;if(sx<-80||sx>W+80)return;
+    // warning ring
+    if(e.warn&&gTick%16<8){
+      ctx.save();ctx.globalAlpha=.35;ctx.fillStyle='#ff4444';
+      ctx.beginPath();ctx.arc(sx+EW/2,e.y+EH/2,EW/2+7,0,Math.PI*2);ctx.fill();ctx.restore();
+    }
+    ctx.save();
+    if(e.vx>0){ctx.translate(sx+EW,e.y+EH);ctx.scale(-1,-1);}
+    else{ctx.translate(sx,e.y);}
+    ctx.font=`${EH}px serif`;ctx.textAlign='left';
+    ctx.fillText(wd.enemy,0,EH);
+    ctx.restore();
+    // "stomp me" arrow above enemy
+    if(e.warn&&gTick%30<15){
+      ctx.save();ctx.globalAlpha=.6;ctx.fillStyle='#FFD700';ctx.font='bold 12px Tajawal,sans-serif';ctx.textAlign='center';
+      ctx.fillText('اقفز!',sx+EW/2,e.y-6);ctx.restore();
+    }
+  });
+
+  // player
+  if(CAT){
+    const sx=CAT.x-camX;
+    const vis=CAT.inv===0||Math.floor(CAT.inv/5)%2===0;
+    if(vis){
+      ctx.save();
+      // shadow
+      ctx.fillStyle='rgba(0,0,0,.28)';
+      ctx.beginPath();ctx.ellipse(sx+CW/2,gY+2,18,5,0,0,Math.PI*2);ctx.fill();
+      // body
+      ctx.font=`${CH}px serif`;ctx.textAlign='left';
+      if(CAT.dir<0){ctx.translate(sx+CW,CAT.y);ctx.scale(-1,1);ctx.fillText(wd.char,0,CH);}
+      else ctx.fillText(wd.char,sx,CAT.y+CH);
+      ctx.restore();
+      // jump trail
+      if(!CAT.onGnd){
+        ctx.save();ctx.globalAlpha=.22;ctx.font='15px serif';
+        ctx.fillText('💨',sx+CW/2-8,CAT.y+CH+12);ctx.restore();
+      }
+      // invincibility shield
+      if(CAT.inv>0&&CAT.inv>100){
+        ctx.save();ctx.globalAlpha=.25+.15*Math.sin(gTick*.3);
+        ctx.strokeStyle='#00E5FF';ctx.lineWidth=3;ctx.shadowColor='#00E5FF';ctx.shadowBlur=14;
+        ctx.beginPath();ctx.arc(sx+CW/2,CAT.y+CH/2,CW/2+6,0,Math.PI*2);ctx.stroke();
+        ctx.restore();
+      }
+    }
+  }
+
+  // particles
+  parts.forEach(p=>{
+    ctx.save();ctx.globalAlpha=p.life;ctx.fillStyle=p.color;
+    ctx.beginPath();ctx.arc(p.x-camX,p.y,p.r*p.life,0,Math.PI*2);ctx.fill();ctx.restore();
+  });
+  // float texts
+  floats.forEach(t=>{
+    ctx.save();ctx.globalAlpha=t.life;ctx.fillStyle=t.col;ctx.font='bold 20px Tajawal,sans-serif';
+    ctx.textAlign='center';ctx.shadowColor=t.col;ctx.shadowBlur=9;
+    ctx.fillText(t.txt,t.x-camX,t.y);ctx.restore();
+  });
+}
+
+function rr(c,x,y,w,h,r){
+  c.beginPath();c.moveTo(x+r,y);c.lineTo(x+w-r,y);c.arcTo(x+w,y,x+w,y+r,r);
+  c.lineTo(x+w,y+h-r);c.arcTo(x+w,y+h,x+w-r,y+h,r);
+  c.lineTo(x+r,y+h);c.arcTo(x,y+h,x,y+h-r,r);
+  c.lineTo(x,y+r);c.arcTo(x,y,x+r,y,r);c.closePath();
+}
+
+// minimap
+function drawMinimap(){
+  const mc=document.getElementById('mm-canvas');
+  const mx=mc.getContext('2d');
+  const W=140,H=22;
+  mx.clearRect(0,0,W,H);
+  mx.fillStyle='rgba(255,255,255,.08)';mx.fillRect(0,0,W,H);
+  const wd=WORLDS[G.worldIdx];
+  // items
+  items.forEach(it=>{
+    const px=it.x/WLEN*W;
+    mx.fillStyle=it.collected?'rgba(255,255,255,.15)':it.color;
+    mx.fillRect(px-3,H/2-3,6,6);
+  });
+  // enemies
+  enemies.forEach(e=>{
+    if(!e.alive)return;
+    const px=e.x/WLEN*W;
+    mx.fillStyle='#ff4444';mx.fillRect(px-3,H/2-3,6,6);
+  });
+  // player
+  if(CAT){
+    const px=CAT.x/WLEN*W;
+    mx.fillStyle=wd.color;
+    mx.beginPath();mx.arc(px,H/2,5,0,Math.PI*2);mx.fill();
+  }
+}
+
+// ---- GAME LOOP ----
+function gameLoop(){
+  G.animId=requestAnimationFrame(gameLoop);
+  if(!G.running||G.qShown)return;
+  updateGame();drawFrame();drawMinimap();
+  document.getElementById('hcol').textContent=colCount;
+}
+
+// ======================== QUESTION ========================
+function showQ(qi){
+  if(G.qShown)return;
+  G.qShown=true;G.waiting=true;G.qTime=20;
+  SFX.question();
+  const wd=WORLDS[G.worldIdx],q=wd.questions[qi];
+  document.getElementById('qpanel').style.borderColor=wd.panelBorder;
+  const badge=document.getElementById('qwbadge');
+  badge.textContent=wd.badge;badge.style.background=wd.color;badge.style.color='#000';
+  document.getElementById('qchar').textContent=wd.char;
+  document.getElementById('qnum').textContent=`كتلة ${qi+1} من 10`;
+  document.getElementById('qtxt').textContent=q.text;
+  document.getElementById('qhint').textContent='';
+  document.getElementById('qblocks').innerHTML=q.vis.map(b=>`<div class="sqb ${b.c}">${b.t}</div>`).join('');
+  const fill=document.getElementById('qtfill');
+  fill.style.background=wd.timerColor;fill.style.width='100%';
+  const letters=['أ','ب','ج','د'];
+  document.getElementById('qopts').innerHTML=q.opts.map((o,i)=>
+    `<button class="qopt" id="qo${i}" onclick="pickOpt(${i},${q.a},${qi})">${letters[i]}. ${o}</button>`
+  ).join('');
+  document.getElementById('qov').classList.add('on');
+  document.getElementById('dpad').classList.remove('on');
+  clearInterval(G.qInt);
+  G.qInt=setInterval(()=>{
+    G.qTime--;
+    const p=(G.qTime/20)*100;
+    fill.style.width=p+'%';
+    if(p<35)fill.style.background='#EF233C';
+    if(G.qTime<=0){clearInterval(G.qInt);if(G.waiting)timeoutQ(q.a,qi);}
+  },1000);
+}
+
+function pickOpt(ch,cor,qi){
+  if(!G.waiting)return;
+  G.waiting=false;clearInterval(G.qInt);
+  document.querySelectorAll('.qopt').forEach(b=>b.disabled=true);
+  const q=WORLDS[G.worldIdx].questions[qi];
+  if(ch===cor){
+    document.getElementById('qo'+ch).classList.add('ok');
+    G.score+=15;G.correct++;
+    document.getElementById('qhint').textContent=q.hint;
+    SFX.correct();flash('rgba(6,214,160,.15)');
+    updateHUD();setTimeout(closeQ,1700);
+  }else{
+    document.getElementById('qo'+ch).classList.add('no');
+    document.getElementById('qo'+cor).classList.add('ok');
+    document.getElementById('qhint').textContent=q.hint;
+    SFX.wrong();flash('rgba(239,35,60,.18)');
+    setTimeout(closeQ,2100);
+  }
+}
+function timeoutQ(cor,qi){
+  document.querySelectorAll('.qopt').forEach(b=>b.disabled=true);
+  document.getElementById('qo'+cor).classList.add('ok');
+  const q=WORLDS[G.worldIdx].questions[qi];
+  document.getElementById('qhint').textContent='⏰ انتهى الوقت! '+q.hint;
+  SFX.timeout();setTimeout(closeQ,2000);
+}
+function closeQ(){
+  clearInterval(G.qInt);
+  document.getElementById('qov').classList.remove('on');
+  G.qShown=false;K.l=false;K.r=false;K.u=false;
+  if(G.running)document.getElementById('dpad').classList.add('on');
+  updateHUD();
+  if(colCount>=10)setTimeout(levelDone,500);
+}
+function flash(c){const el=document.getElementById('pfl');el.style.background=c;el.style.opacity='1';setTimeout(()=>el.style.opacity='0',280);}
+
+// ======================== HUD ========================
+function updateHUD(){
+  document.getElementById('hsc').textContent=G.score;
+  document.getElementById('hcol').textContent=colCount;
+  document.getElementById('hlv').textContent='❤️'.repeat(Math.max(0,G.lives))+'🖤'.repeat(Math.max(0,3-G.lives));
+  document.getElementById('hpname').textContent=G.pname;
+  document.getElementById('hwld').textContent=WORLDS[G.worldIdx].badge;
+}
+
+// ======================== LEVEL DONE / OVER ========================
+function levelDone(){
+  G.running=false;clearInterval(G.elInt);SFX.lvlup();
+  const stars=G.correct>=9?3:G.correct>=6?2:1;
+  G.wStars[G.worldIdx]=Math.max(G.wStars[G.worldIdx],stars);
+  G.wScores[G.worldIdx]=Math.max(G.wScores[G.worldIdx],G.score);
+  if(G.worldIdx<2)G.unlocked=Math.max(G.unlocked,G.worldIdx+2);
+  const icons=['🌊','🌋','⚡'];
+  document.getElementById('lepl').textContent=icons[G.worldIdx];
+  document.getElementById('lettl').textContent=stars===3?'مغامرة رائعة!':stars===2?'أداء ممتاز!':'استمر في المحاولة!';
+  document.getElementById('lesub').textContent=`${G.pname} — ${WORLDS[G.worldIdx].name}`;
+  document.getElementById('lests').textContent='⭐'.repeat(stars)+'☆'.repeat(3-stars);
+  document.getElementById('lesc').textContent=G.score;
+  document.getElementById('lecc').textContent=G.correct+' / 10';
+  document.getElementById('letm').textContent=G.elapsed;
+  const nb=document.getElementById('lenxt');
+  if(G.worldIdx<2){nb.style.display='';nb.textContent='التالي 🚀';nb.onclick=nextWorld;}
+  else{nb.textContent='🏆 النهاية!';nb.onclick=showFinal;}
+  hideGame();document.getElementById('lend').classList.add('on');
+}
+function gameOver(){
+  G.running=false;clearInterval(G.elInt);
+  G.wStars[G.worldIdx]=Math.max(G.wStars[G.worldIdx],1);
+  G.wScores[G.worldIdx]=Math.max(G.wScores[G.worldIdx],G.score);
+  document.getElementById('qov').classList.remove('on');
+  document.getElementById('lepl').textContent='💔';
+  document.getElementById('lettl').textContent='لا تستسلم!';
+  document.getElementById('lesub').textContent=`${G.pname} — حاول مرة أخرى!`;
+  document.getElementById('lests').textContent='⭐☆☆';
+  document.getElementById('lesc').textContent=G.score;
+  document.getElementById('lecc').textContent=G.correct+' / 10';
+  document.getElementById('letm').textContent=G.elapsed;
+  const nb=document.getElementById('lenxt');
+  nb.style.display='';nb.textContent='🔁 حاول مجددًا';nb.onclick=()=>startWorld(G.worldIdx);
+  hideGame();document.getElementById('lend').classList.add('on');
+}
+function hideGame(){
+  K.l=false;K.r=false;K.u=false;
+  document.getElementById('gw').classList.remove('on');
+  document.getElementById('hud').classList.remove('on');
+  document.getElementById('dpad').classList.remove('on');
+  document.getElementById('kb-hint').classList.remove('on');
+  document.getElementById('minimap').classList.remove('on');
+}
+
+// ======================== NAV ========================
+function startGame(){
+  const n=document.getElementById('pname').value.trim()||'البطل';
+  G.pname=n;SFX.start();
+  document.getElementById('intro').classList.remove('on');
+  goWS();
+}
+function goWS(){
+  clearGame();
+  document.getElementById('wsgreet').textContent=`مرحبًا يا ${G.pname}! 🎮`;
+  updateWSUI();
+  document.getElementById('ws').classList.add('on');
+  document.getElementById('lend').classList.remove('on');
+  document.getElementById('fin').classList.remove('on');
+}
+function updateWSUI(){
+  const sm=['☆☆☆','⭐☆☆','⭐⭐☆','⭐⭐⭐'];
+  for(let i=0;i<3;i++){
+    document.getElementById('wst'+i).textContent=sm[G.wStars[i]];
+    if(G.unlocked>i){
+      document.getElementById('wc'+i).classList.remove('lkd');
+      document.getElementById('wc'+i).classList.add('unl');
+      const lk=document.getElementById('lk'+(i+1));if(lk)lk.style.display='none';
+    }
+  }
+  document.getElementById('tst').textContent=G.wStars.reduce((a,b)=>a+b,0);
+  document.getElementById('tsc').textContent=G.wScores.reduce((a,b)=>a+b,0);
+}
+function tryWorld(i){if(G.unlocked<=i){addFloat('🔒 أكمل المرحلة السابقة!',cv?cv.width/2:200,cv?cv.height/2:300,'#FFD700');}else startWorld(i);}
+function startWorld(i){
+  G.worldIdx=i;
+  document.getElementById('ws').classList.remove('on');
+  document.getElementById('lend').classList.remove('on');
+  document.getElementById('gw').classList.add('on');
+  document.getElementById('hud').classList.add('on');
+  document.getElementById('dpad').classList.add('on');
+  document.getElementById('kb-hint').classList.add('on');
+  document.getElementById('minimap').classList.add('on');
+  document.getElementById('qov').classList.remove('on');
+  if(!cv)initCanvas();else doResize();
+  initWorld();
+  G.running=true;
+  clearInterval(G.elInt);
+  G.elInt=setInterval(()=>G.elapsed++,1000);
+  if(G.animId)cancelAnimationFrame(G.animId);
+  gameLoop();SFX.start();
+}
+function nextWorld(){if(G.worldIdx<2)startWorld(G.worldIdx+1);else showFinal();}
+function showFinal(){
+  clearGame();
+  const ts=G.wStars.reduce((a,b)=>a+b,0),tsc=G.wScores.reduce((a,b)=>a+b,0);
+  document.getElementById('fpname').textContent=`يا ${G.pname}، أنت بطل حقيقي!`;
+  document.getElementById('fcname').textContent=G.pname;
+  document.getElementById('fcsts').textContent='⭐'.repeat(ts)+'☆'.repeat(9-ts);
+  document.getElementById('fttl2').textContent=tsc;
+  document.getElementById('fsts').textContent=ts;
+  document.getElementById('fin').classList.add('on');
+  SFX.lvlup();
+}
+function clearGame(){
+  G.running=false;K.l=false;K.r=false;K.u=false;
+  clearInterval(G.elInt);clearInterval(G.qInt);
+  if(G.animId){cancelAnimationFrame(G.animId);G.animId=null;}
+  hideGame();
+  document.getElementById('qov').classList.remove('on');
+  document.getElementById('lend').classList.remove('on');
+  document.getElementById('fin').classList.remove('on');
+}
+function resetAll(){
+  G={pname:G.pname,worldIdx:0,unlocked:1,wStars:[0,0,0],wScores:[0,0,0],
+     score:0,lives:3,correct:0,elapsed:0,running:false,
+     qShown:false,waiting:false,animId:null,elInt:null,qInt:null,qTime:20};
+  clearGame();document.getElementById('intro').classList.add('on');
+}
+
+// stomp animation
+const stompStyle=document.createElement('style');
+stompStyle.textContent=`
+@keyframes stompPop{
+  0%{transform:translate(-50%,-50%) scale(0);opacity:1}
+  30%{transform:translate(-50%,-80%) scale(1.6);opacity:1}
+  70%{transform:translate(-50%,-130%) scale(1.2);opacity:.7}
+  100%{transform:translate(-50%,-170%) scale(.5);opacity:0}
+}`;
+document.head.appendChild(stompStyle);
+
+// intro stars
+(function(){
+  const c=document.getElementById('istars');
+  c.style='position:absolute;inset:0;overflow:hidden;pointer-events:none';
+  for(let i=0;i<80;i++){
+    const s=document.createElement('div');s.className='istar';
+    s.style.cssText=`width:${Math.random()*3+1}px;height:${Math.random()*3+1}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${(Math.random()*2+1).toFixed(1)}s;animation-delay:${(Math.random()*3).toFixed(1)}s`;
+    c.appendChild(s);
+  }
+})();
+
+window.addEventListener('load',()=>initCanvas());
+</script>
+</body>
+</html>
